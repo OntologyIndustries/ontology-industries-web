@@ -19,10 +19,15 @@ const activeTab = ref('data-manager');
           @click="activeTab = 'ontology-manager'">
           Ontology Manager
         </button>
+        <button :class="['menu-item', { active: activeTab === 'object-storage' }]"
+          @click="activeTab = 'object-storage'">
+          Object Storage
+        </button>
       </nav>
     </aside>
     <main class="main-content">
       <iframe v-if="activeTab === 'data-manager'" src="/nifi/" class="content-iframe"></iframe>
+      <iframe v-else-if="activeTab === 'object-storage'" src="http://localhost:9001/" class="content-iframe"></iframe>
       <div v-else class="center-logo">
         <img src="/Ontology Industries logo.png" alt="Ontology Industries" class="large-logo" />
       </div>
